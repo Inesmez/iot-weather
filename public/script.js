@@ -46,18 +46,19 @@ async function loadLast24Hours() {
 
     if (readings.length === 0) {
       readingsTable.innerHTML =
-        "<tr><td colspan='3'>No readings available</td></tr>";
+        "<tr><td colspan='4'>No readings available</td></tr>";
       return;
     }
 
-    readings.forEach((reading) => {
+    readings.forEach((reading, index) => {
       const row = document.createElement("tr");
 
       row.innerHTML = `
-                <td>${reading.temperature}</td>
-                <td>${reading.humidity}</td>
-                <td>${new Date(reading.timestamp).toLocaleString()}</td>
-            `;
+    <td>${index + 1}</td>
+    <td>${reading.temperature}</td>
+    <td>${reading.humidity}</td>
+    <td>${new Date(reading.timestamp).toLocaleString()}</td>
+  `;
 
       readingsTable.appendChild(row);
     });
