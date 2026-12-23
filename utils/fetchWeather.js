@@ -2,7 +2,6 @@ const axios = require("axios");
 
 async function fetchWeather() {
   const url = "https://api.open-meteo.com/v1/forecast";
-
   const response = await axios.get(url, {
     params: {
       latitude: 36.75,
