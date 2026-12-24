@@ -78,7 +78,8 @@ fetchBtn.addEventListener("click", async () => {
     });
 
     if (!response.ok) {
-      throw new Error("Unable to fetch weather data");
+      const errorData = await response.json();
+      throw new Error(errorData.message);
     }
 
     await response.json();
