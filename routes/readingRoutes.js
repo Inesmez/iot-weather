@@ -1,5 +1,6 @@
 const express = require("express");
 const router = express.Router();
+
 const Reading = require("../models/Reading");
 const fetchWeather = require("../utils/fetchWeather");
 
@@ -10,12 +11,6 @@ router.post("/readings/fetch-now", async (req, res) => {
 
     res.status(201).json(reading);
   } catch (error) {
-    console.error(
-      "Weather API error:",
-      error.response?.status,
-      error.response?.data,
-    );
-
     res.status(500).json({ message: error.message });
   }
 });
