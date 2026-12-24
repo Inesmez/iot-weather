@@ -10,7 +10,8 @@ async function loadCurrentReading() {
     const response = await fetch("/api/readings/current");
 
     if (!response.ok) {
-      throw new Error("Unable to load current reading");
+      const errorData = await response.json();
+      throw new Error("Unable to fetch weather data: " + errorData.message);
     }
 
     const reading = await response.json();
