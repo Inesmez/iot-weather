@@ -1,23 +1,35 @@
 const express = require("express");
+
 const router = express.Router();
 
 const Reading = require("../models/Reading");
+
 const fetchWeather = require("../utils/fetchWeather");
 
 router.post("/readings/fetch-now", async (req, res) => {
   try {
     const weather = await fetchWeather();
+
     const reading = await Reading.create(weather);
 
     res.status(201).json(reading);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error(
+      "Weather API error:",
+      error.response?.status,
+      error.response?.data || error.message,
+    );
+
+    res.status(error.response?.status || 500).json({
+      message: error.response?.data?.reason || error.message,
+    });
   }
 });
 
 router.get("/readings/current", async (req, res) => {
   try {
     const reading = await Reading.findOne().sort({ timestamp: -1 });
+
     res.json(reading);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -41,6 +53,7 @@ router.get("/readings/last24", async (req, res) => {
 router.get("/readings", async (req, res) => {
   try {
     const readings = await Reading.find().sort({ timestamp: -1 });
+
     res.json(readings);
   } catch (error) {
     res.status(500).json({ message: error.message });
