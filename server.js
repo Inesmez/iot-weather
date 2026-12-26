@@ -30,7 +30,7 @@ mongoose
   .then(() => {
     console.log("MongoDB Connected");
 
-    setInterval(fetchAndStore, 60 * 60 * 1000);
+    //setInterval(fetchAndStore, 60 * 60 * 1000);
 
     const PORT = process.env.PORT || 3000;
 
